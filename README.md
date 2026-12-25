@@ -35,6 +35,25 @@ Safety modifiers automatically trigger when **load overhang (>5%)** or **asymmet
 
 ---
 
+## Repository Structure
+
+```text
+├── .streamlit/          # Streamlit theme configuration (config.toml)
+├── api/                 # FastAPI IIoT microservice (main.py)
+├── config/              # YAML station settings & wrapping program definitions
+├── data/                # Feature dataset, SQLite audit logs & sample_gallery/
+├── frontend/            # Reserved for decoupled production HMI/web dashboard
+├── models/              # Trained YOLO/classifier artifacts & evaluation metrics
+├── scripts/             # Dataset generation, model training & benchmark scripts
+├── src/                 # Core 5-stage computer vision, ML, decision & PLC package
+├── tests/               # Automated pytest suite
+├── app.py               # Current Streamlit monitoring dashboard entrypoint
+├── requirements.txt     # Core Python dependencies
+└── requirements-yolo.txt  # Optional Ultralytics YOLOv8/v11 dependencies
+```
+
+---
+
 ## Quick Start
 
 ```bash
