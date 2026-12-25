@@ -1,0 +1,99 @@
+project:
+  name: "AI-Driven Pallet Wrapping Station"
+  partner: "TE Connectivity"
+  institution: "Nitte Meenakshi Institute of Technology (NMIT)"
+  team:
+    - "Vedant"
+    - "Akash"
+    - "Akshita Sanvi"
+    - "Sumit Sharma"
+    - "Vivek Kashyap"
+  version: "1.0.0"
+
+camera:
+  source_type: "upload"            # upload | webcam | rtsp
+  default_width: 640
+  default_height: 480
+  calibration_mode: "reference_deck"   # reference_deck | fixed_scale | aruco
+  # Reference camera geometry (for fixed_scale mode or fallback calibration)
+  pixels_per_meter: 195.0          # Calibrated at nominal station distance (~3.0 m)
+  turntable_floor_ratio: 0.90      # Expected vertical fraction where pallet deck sits
+  default_iso_footprint: "ISO_1200x1000"
+  overhang_tolerance_pct: 5.0      # >5% wider than pallet deck triggers overhang warning
+
+iso_footprints:
+  ISO_1200x1000:
+    label: "ISO Global (1200 × 1000 mm)"
+    width_mm: 1200
+    depth_mm: 1000
+    max_dynamic_load_kg: 1500
+  EUR_1200x800:
+    label: "EUR / EPAL (1200 × 800 mm)"
+    width_mm: 1200
+    depth_mm: 800
+    max_dynamic_load_kg: 1500
+  GMA_1219x1016:
+    label: "GMA North America (1219 × 1016 mm)"
+    width_mm: 1219
+    depth_mm: 1016
+    max_dynamic_load_kg: 2080
+  ASIA_1140x1140:
+    label: "Container Square (1140 × 1140 mm)"
+    width_mm: 1140
+    depth_mm: 1140
+    max_dynamic_load_kg: 1500
+  JP_1100x1100:
+    label: "Asia-Pacific (1100 × 1100 mm)"
+    width_mm: 1100
+    depth_mm: 1100
+    max_dynamic_load_kg: 1200
+  AU_1067x1067:
+    label: "Commonwealth / AU (1067 × 1067 mm)"
+    width_mm: 1067
+    depth_mm: 1067
+    max_dynamic_load_kg: 1500
+
+preprocessing:
+  target_size: [640, 480]          # [width, height] for analysis
+  detector_input_size: [256, 256]  # [width, height] for PalletGridYOLO (fast CPU edge inference)
+  denoise_method: "bilateral"      # bilateral | gaussian | none
+  clahe_clip_limit: 2.0
+  clahe_tile_grid: [8, 8]
+  min_brightness: 28.0             # Reject near-black frames
+  max_brightness: 242.0            # Reject washed-out / overexposed frames
+  min_blur_variance: 18.0          # Laplacian variance gate against motion blur
+
+detection:
+  backend: "auto"                  # auto | ultralytics | custom_onnx | custom_torch | hybrid
+  confidence_threshold: 0.42
+  iou_threshold: 0.45
+  min_box_area_ratio: 0.04         # Pallet must occupy >= 4% of frame area
+  max_box_area_ratio: 0.96         # Reject full-frame false positives
+  ultralytics_model_path: "models/yolo_pallet_best.pt"
+  custom_torch_model_path: "models/pallet_yolo_grid.pt"
+  custom_onnx_model_path: "models/pallet_yolo_grid.onnx"
+
+classification:
+  model_path: "models/pallet_classifier.joblib"
+  metadata_path: "models/classifier_metrics.json"
+  min_confidence_for_auto: 0.60    # Below this flags operator verification
+
+plc:
+  protocol: "Modbus TCP / JSON"
+  host: "192.168.10.50"
+  port: 502
+  unit_id: 1
+  register_base: 40001
+  enable_live_write: false         # Keep false until commissioned with physical PLC
+
+storage:
+  database_path: "data/station_logs.db"
+  feedback_dir: "data/feedback"
+
+economics:
+  film_cost_per_kg_usd: 2.65       # Reference industrial LLDPE stretch film cost
+  manual_baseline_program: "LARGE" # Conservative "just in case" operator default (Robopac audit)
+  manual_time_per_pallet_sec: 32.0 # Conventional manual estimate + HMI entry
+  ai_time_per_pallet_sec: 12.0     # Automated detection + recipe dispatch (~20 s saved, Rehrig VOR ref)
+  film_density_g_per_cm3: 0.918    # LLDPE density
+  film_roll_width_m: 0.50          # Standard 500 mm machine film roll

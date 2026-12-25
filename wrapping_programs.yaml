@@ -1,0 +1,90 @@
+# Wrapping programs aligned strictly to TE Connectivity x NMIT proposal (Slide 3)
+# Core Physics: Containment Force = Wrap Force x Film Layers (with 150-300% pre-stretch)
+
+programs:
+  SMALL:
+    program_id: 101
+    code: "WP-SML-01"
+    name: "Light-Duty Standard"
+    duty_tier: "Light-Duty"
+    height_band_m: [0.50, 1.10]
+    load_band_label: "< 450 kg (< 1,000 lb)"
+    film_gauge_ga: "45–60 ga"
+    film_thickness_um: 13
+    tension_level: "Low"
+    tension_pct: 38
+    wrap_force_n: 42
+    pre_stretch_pct: 175
+    bottom_wraps: 2
+    middle_wraps: 2
+    top_wraps: 2
+    turntable_rpm: 12
+    carriage_speed_pct: 75
+    film_overlap_pct: 35
+    roping_enabled: false
+    target_containment_kgf: 6.5
+    description: "Light cartons & fragile electronic sub-assemblies. Prevents crushing while maintaining deck lock."
+
+  MEDIUM:
+    program_id: 102
+    code: "WP-MED-02"
+    name: "Standard-Duty Balanced"
+    duty_tier: "Standard-Duty"
+    height_band_m: [1.10, 1.55]
+    load_band_label: "450–900 kg (1,000–2,000 lb)"
+    film_gauge_ga: "70–80 ga"
+    film_thickness_um: 19
+    tension_level: "Medium"
+    tension_pct: 62
+    wrap_force_n: 68
+    pre_stretch_pct: 225
+    bottom_wraps: 3
+    middle_wraps: 3
+    top_wraps: 3
+    turntable_rpm: 10
+    carriage_speed_pct: 62
+    film_overlap_pct: 45
+    roping_enabled: false
+    target_containment_kgf: 11.5
+    description: "Balanced containment for mixed ISO/EUR/GMA industrial cartons in LTL and regional transit."
+
+  LARGE:
+    program_id: 103
+    code: "WP-LRG-03"
+    name: "Heavy-Duty High Containment"
+    duty_tier: "Heavy-Duty"
+    height_band_m: [1.55, 2.30]
+    load_band_label: "> 900 kg (> 2,000 lb)"
+    film_gauge_ga: "90–120 ga"
+    film_thickness_um: 26
+    tension_level: "High"
+    tension_pct: 84
+    wrap_force_n: 96
+    pre_stretch_pct: 265
+    bottom_wraps: 4
+    middle_wraps: 4
+    top_wraps: 4
+    turntable_rpm: 8
+    carriage_speed_pct: 48
+    film_overlap_pct: 55
+    roping_enabled: true
+    target_containment_kgf: 17.5
+    description: "High-stack heavy pallets requiring reinforced deck-locking cable/roping and high containment force."
+
+modifiers:
+  overhang_safety:
+    extra_bottom_wraps: 1
+    tension_reduction_pct: 6
+    note: "Load overhang detected (> tolerance). Added bottom deck-lock wrap and eased tension slightly to avoid corner tear."
+  unstable_load:
+    extra_middle_wraps: 1
+    turntable_rpm_delta: -2
+    note: "Irregular/asymmetric stack profile detected. Added stabilization middle wrap and reduced turntable speed."
+  heavy_override:
+    extra_bottom_wraps: 1
+    tension_boost_pct: 8
+    note: "Operator weight input exceeds class baseline. Boosted tension and bottom wraps for safe containment."
+  fragile_override:
+    tension_reduction_pct: 12
+    extra_top_wraps: 1
+    note: "Fragile load mode enabled. Reduced tension to prevent carton crushing and added protective top wrap."
