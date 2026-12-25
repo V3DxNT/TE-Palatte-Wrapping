@@ -1,0 +1,41 @@
+# Python & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Generated large training dataset (recreate with: python scripts/generate_dataset.py)
+data/yolo_dataset/
+runs/
+
+# Local runtime database & operator feedback captures
+data/station_logs.db
+data/station_logs.db-journal
+data/station_logs.db-wal
+data/feedback/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Personal / unrelated local files (do not publish to project repository)
+Akash_Resume.pdf
+Akash_Resume.tex
+*.pptx
+*.docx
