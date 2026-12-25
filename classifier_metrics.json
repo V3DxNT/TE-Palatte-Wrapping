@@ -1,0 +1,158 @@
+{
+  "selected_model": "LogisticRegression",
+  "feature_columns": [
+    "height_m",
+    "width_m",
+    "area_m2",
+    "volume_est_m3",
+    "norm_height",
+    "norm_width",
+    "norm_area",
+    "aspect_ratio",
+    "fill_ratio",
+    "edge_density",
+    "horizontal_layer_score",
+    "deck_width_ratio",
+    "overhang_pct",
+    "asymmetry_score",
+    "vertical_position_ratio"
+  ],
+  "classes": [
+    "SMALL",
+    "MEDIUM",
+    "LARGE"
+  ],
+  "train_samples": 795,
+  "test_samples": 135,
+  "comparison": [
+    {
+      "model_name": "RandomForest",
+      "cv_f1_mean": 0.9709,
+      "cv_f1_std": 0.0086,
+      "test_accuracy": 0.9852,
+      "test_f1_macro": 0.9852
+    },
+    {
+      "model_name": "GradientBoosting",
+      "cv_f1_mean": 0.9722,
+      "cv_f1_std": 0.0125,
+      "test_accuracy": 0.9778,
+      "test_f1_macro": 0.9778
+    },
+    {
+      "model_name": "LogisticRegression",
+      "cv_f1_mean": 0.9773,
+      "cv_f1_std": 0.011,
+      "test_accuracy": 0.9778,
+      "test_f1_macro": 0.9778
+    },
+    {
+      "model_name": "SVM_RBF",
+      "cv_f1_mean": 0.9748,
+      "cv_f1_std": 0.0165,
+      "test_accuracy": 0.9704,
+      "test_f1_macro": 0.9703
+    }
+  ],
+  "test_accuracy": 0.9778,
+  "test_f1_macro": 0.9778,
+  "confusion_matrix": [
+    [
+      45,
+      0,
+      0
+    ],
+    [
+      0,
+      44,
+      1
+    ],
+    [
+      0,
+      2,
+      43
+    ]
+  ],
+  "per_class_report": {
+    "SMALL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 45
+    },
+    "MEDIUM": {
+      "precision": 0.9565,
+      "recall": 0.9778,
+      "f1": 0.967,
+      "support": 45
+    },
+    "LARGE": {
+      "precision": 0.9773,
+      "recall": 0.9556,
+      "f1": 0.9663,
+      "support": 45
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "norm_area",
+      "importance": 0.1449
+    },
+    {
+      "feature": "norm_height",
+      "importance": 0.1392
+    },
+    {
+      "feature": "aspect_ratio",
+      "importance": 0.1149
+    },
+    {
+      "feature": "height_m",
+      "importance": 0.1147
+    },
+    {
+      "feature": "area_m2",
+      "importance": 0.1142
+    },
+    {
+      "feature": "volume_est_m3",
+      "importance": 0.1142
+    },
+    {
+      "feature": "horizontal_layer_score",
+      "importance": 0.0957
+    },
+    {
+      "feature": "norm_width",
+      "importance": 0.0483
+    },
+    {
+      "feature": "fill_ratio",
+      "importance": 0.0235
+    },
+    {
+      "feature": "edge_density",
+      "importance": 0.0208
+    },
+    {
+      "feature": "overhang_pct",
+      "importance": 0.0196
+    },
+    {
+      "feature": "width_m",
+      "importance": 0.0146
+    },
+    {
+      "feature": "deck_width_ratio",
+      "importance": 0.0139
+    },
+    {
+      "feature": "asymmetry_score",
+      "importance": 0.0111
+    },
+    {
+      "feature": "vertical_position_ratio",
+      "importance": 0.0104
+    }
+  ]
+}

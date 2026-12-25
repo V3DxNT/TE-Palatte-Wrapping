@@ -1,0 +1,324 @@
+{
+  "architecture": "PalletGridYOLO (Conv Stem + Residual + SPPF + 10x10 Detection Head)",
+  "param_count": 783136,
+  "input_size": 256,
+  "grid_size": 8,
+  "epochs": 12,
+  "train_seconds": 479.48,
+  "classes": [
+    "SMALL",
+    "MEDIUM",
+    "LARGE"
+  ],
+  "dataset_counts": {
+    "train": 780,
+    "val": 165,
+    "test": 165
+  },
+  "data_source_note": "Trained on synthetic industrial warehouse pallet renders (data/yolo_dataset) generated with ISO 6780 deck proportions, lighting variation, overhang/irregular loads, and hard negative/bad frames. For physical floor deployment, fine-tune on annotated site camera photos using scripts/train_yolo_ultralytics.py.",
+  "test_metrics": {
+    "precision": 0.9926,
+    "recall": 1.0,
+    "f1": 0.9963,
+    "map50": 1.0,
+    "mean_iou": 0.8654,
+    "detector_class_acc": 0.9185,
+    "neg_rejection_rate": 0.9677,
+    "tp": 135,
+    "fp": 1,
+    "fn": 0,
+    "tn": 30,
+    "mean_latency_ms": 7.62
+  },
+  "onnx_exported": false,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": {
+        "total": 2.2177,
+        "obj": 0.1758,
+        "noobj": 0.6896,
+        "box": 0.0947,
+        "cls": 0.6777
+      },
+      "val": {
+        "precision": 0.0111,
+        "recall": 0.0074,
+        "f1": 0.0089,
+        "map50": 0.0001,
+        "mean_iou": 0.5326,
+        "detector_class_acc": 1.0,
+        "neg_rejection_rate": 0.2193,
+        "tp": 1,
+        "fp": 89,
+        "fn": 134,
+        "tn": 25,
+        "mean_latency_ms": 10.79
+      }
+    },
+    {
+      "epoch": 2,
+      "loss": {
+        "total": 0.797,
+        "obj": 0.0586,
+        "noobj": 0.3168,
+        "box": 0.0275,
+        "cls": 0.2315
+      },
+      "val": {
+        "precision": 0.4196,
+        "recall": 0.9852,
+        "f1": 0.5885,
+        "map50": 0.9772,
+        "mean_iou": 0.7592,
+        "detector_class_acc": 0.8797,
+        "neg_rejection_rate": 0.1068,
+        "tp": 133,
+        "fp": 184,
+        "fn": 2,
+        "tn": 22,
+        "mean_latency_ms": 9.22
+      }
+    },
+    {
+      "epoch": 3,
+      "loss": {
+        "total": 0.6968,
+        "obj": 0.0436,
+        "noobj": 0.1687,
+        "box": 0.0213,
+        "cls": 0.2743
+      },
+      "val": {
+        "precision": 0.8354,
+        "recall": 0.9778,
+        "f1": 0.901,
+        "map50": 0.9657,
+        "mean_iou": 0.773,
+        "detector_class_acc": 0.8864,
+        "neg_rejection_rate": 0.4902,
+        "tp": 132,
+        "fp": 26,
+        "fn": 3,
+        "tn": 25,
+        "mean_latency_ms": 12.51
+      }
+    },
+    {
+      "epoch": 4,
+      "loss": {
+        "total": 0.4915,
+        "obj": 0.0305,
+        "noobj": 0.1226,
+        "box": 0.0196,
+        "cls": 0.1768
+      },
+      "val": {
+        "precision": 0.7751,
+        "recall": 0.9704,
+        "f1": 0.8618,
+        "map50": 0.9617,
+        "mean_iou": 0.8098,
+        "detector_class_acc": 0.8397,
+        "neg_rejection_rate": 0.3871,
+        "tp": 131,
+        "fp": 38,
+        "fn": 4,
+        "tn": 24,
+        "mean_latency_ms": 10.17
+      }
+    },
+    {
+      "epoch": 5,
+      "loss": {
+        "total": 0.3515,
+        "obj": 0.0275,
+        "noobj": 0.0964,
+        "box": 0.0133,
+        "cls": 0.1203
+      },
+      "val": {
+        "precision": 0.9507,
+        "recall": 1.0,
+        "f1": 0.9747,
+        "map50": 1.0,
+        "mean_iou": 0.8571,
+        "detector_class_acc": 0.9481,
+        "neg_rejection_rate": 0.8056,
+        "tp": 135,
+        "fp": 7,
+        "fn": 0,
+        "tn": 29,
+        "mean_latency_ms": 9.1
+      }
+    },
+    {
+      "epoch": 6,
+      "loss": {
+        "total": 0.2459,
+        "obj": 0.0186,
+        "noobj": 0.0753,
+        "box": 0.0098,
+        "cls": 0.0787
+      },
+      "val": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "map50": 1.0,
+        "mean_iou": 0.8721,
+        "detector_class_acc": 0.9185,
+        "neg_rejection_rate": 1.0,
+        "tp": 135,
+        "fp": 0,
+        "fn": 0,
+        "tn": 30,
+        "mean_latency_ms": 8.85
+      }
+    },
+    {
+      "epoch": 7,
+      "loss": {
+        "total": 0.1898,
+        "obj": 0.0187,
+        "noobj": 0.0642,
+        "box": 0.0084,
+        "cls": 0.0518
+      },
+      "val": {
+        "precision": 0.9783,
+        "recall": 1.0,
+        "f1": 0.989,
+        "map50": 1.0,
+        "mean_iou": 0.8728,
+        "detector_class_acc": 0.9333,
+        "neg_rejection_rate": 0.9032,
+        "tp": 135,
+        "fp": 3,
+        "fn": 0,
+        "tn": 28,
+        "mean_latency_ms": 10.59
+      }
+    },
+    {
+      "epoch": 8,
+      "loss": {
+        "total": 0.1298,
+        "obj": 0.0138,
+        "noobj": 0.057,
+        "box": 0.0064,
+        "cls": 0.0256
+      },
+      "val": {
+        "precision": 0.9926,
+        "recall": 1.0,
+        "f1": 0.9963,
+        "map50": 1.0,
+        "mean_iou": 0.8883,
+        "detector_class_acc": 0.9481,
+        "neg_rejection_rate": 0.9677,
+        "tp": 135,
+        "fp": 1,
+        "fn": 0,
+        "tn": 30,
+        "mean_latency_ms": 10.57
+      }
+    },
+    {
+      "epoch": 9,
+      "loss": {
+        "total": 0.112,
+        "obj": 0.0133,
+        "noobj": 0.0499,
+        "box": 0.0056,
+        "cls": 0.0204
+      },
+      "val": {
+        "precision": 0.9926,
+        "recall": 1.0,
+        "f1": 0.9963,
+        "map50": 1.0,
+        "mean_iou": 0.8909,
+        "detector_class_acc": 0.9481,
+        "neg_rejection_rate": 0.9677,
+        "tp": 135,
+        "fp": 1,
+        "fn": 0,
+        "tn": 30,
+        "mean_latency_ms": 7.51
+      }
+    },
+    {
+      "epoch": 10,
+      "loss": {
+        "total": 0.0947,
+        "obj": 0.0122,
+        "noobj": 0.0495,
+        "box": 0.0049,
+        "cls": 0.0123
+      },
+      "val": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "map50": 1.0,
+        "mean_iou": 0.9132,
+        "detector_class_acc": 0.9556,
+        "neg_rejection_rate": 1.0,
+        "tp": 135,
+        "fp": 0,
+        "fn": 0,
+        "tn": 30,
+        "mean_latency_ms": 8.35
+      }
+    },
+    {
+      "epoch": 11,
+      "loss": {
+        "total": 0.0842,
+        "obj": 0.0103,
+        "noobj": 0.0451,
+        "box": 0.0041,
+        "cls": 0.0116
+      },
+      "val": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "map50": 1.0,
+        "mean_iou": 0.9139,
+        "detector_class_acc": 0.9481,
+        "neg_rejection_rate": 1.0,
+        "tp": 135,
+        "fp": 0,
+        "fn": 0,
+        "tn": 30,
+        "mean_latency_ms": 7.59
+      }
+    },
+    {
+      "epoch": 12,
+      "loss": {
+        "total": 0.0773,
+        "obj": 0.0116,
+        "noobj": 0.0417,
+        "box": 0.0042,
+        "cls": 0.0077
+      },
+      "val": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "map50": 1.0,
+        "mean_iou": 0.9146,
+        "detector_class_acc": 0.963,
+        "neg_rejection_rate": 1.0,
+        "tp": 135,
+        "fp": 0,
+        "fn": 0,
+        "tn": 30,
+        "mean_latency_ms": 7.86
+      }
+    }
+  ]
+}

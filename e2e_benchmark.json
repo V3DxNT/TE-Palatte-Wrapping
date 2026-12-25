@@ -1,0 +1,13 @@
+{
+  "detector_backend": "PalletGridYOLO PyTorch (pallet_yolo_grid.pt)",
+  "classifier_model": "LogisticRegression",
+  "test_positive_count": 135,
+  "test_negative_count": 30,
+  "detection_recall": 1.0,
+  "end_to_end_class_accuracy": 0.9185,
+  "conditional_class_accuracy": 0.9185,
+  "negative_gate_rejection_rate": 1.0,
+  "mean_e2e_latency_ms": 50.63,
+  "p95_e2e_latency_ms": 79.59,
+  "avg_film_saved_pct_vs_large_baseline": 33.4
+}
