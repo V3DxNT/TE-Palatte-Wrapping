@@ -1,0 +1,3 @@
+# Optional: Install for Ultralytics YOLOv8 / YOLOv11 transfer learning on real factory images.
+# Run: pip install -r requirements-yolo.txt
+ultralytics>=8.3.0
